@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+duckduckgo-search
+httpx
+beautifulsoup4
+openai
+websockets
+jinja2

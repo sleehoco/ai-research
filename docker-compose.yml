@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: research-agent-backend
+    restart: unless-stopped
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - KAGI_API_KEY=${KAGI_API_KEY}
+    networks:
+      - research-net
+
+  frontend:
+    build: ./frontend
+    container_name: research-agent-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - research-net
+    # If you are NOT using Cloudflare Tunnel and want to access via IP:Port
+    # Uncomment the ports section below.
+    ports:
+      - "8080:80"
+
+  # Optional: Cloudflare Tunnel
+  # Uncomment and configure if you want to run the tunnel directly in this stack
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: research-agent-tunnel
+  #   restart: unless-stopped
+  #   command: tunnel run
+  #   environment:
+  #     - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+  #   networks:
+  #     - research-net
+
+networks:
+  research-net:
+    driver: bridge
